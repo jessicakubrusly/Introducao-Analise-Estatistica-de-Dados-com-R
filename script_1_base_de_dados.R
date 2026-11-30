@@ -1,15 +1,22 @@
+#Importação de arquivos CSV
+#como importar arquivos
+#o arquivo csv tem que estar no diretório corrente 
+#o ideal é que o .R esteja lá também
+#Session > Set Working Directry > The source file location
+dir()
+#quando digitamos dir() temos que ver o arquivo "BDEM_2015.csv"
 
-# Importação de arquivos CSV
 
 bdem <- read.csv("BDEM_2015.csv")
 bdem
-
+class(bdem)
 View(bdem)
+
+#dim me da o num de linhas e coluna
 dim(bdem)
 nrow(bdem)
 ncol(bdem)
-head(bdem)
-tail(bdem)
+head(bdem);tail(bdem)
 bdem[1,1]
 bdem[1,2]
 bdem[1:5,]
@@ -18,7 +25,17 @@ rownames(bdem)
 colnames(bdem)
 names(bdem)
 
-head(bdem[,c("ANO","NIVEL","CODMUNRES","POPRC_T","POPRC_F","TPV","TPC","IDHM_CA","TRP_BP","TO_NT")])
+head(bdem[,c("ANO",
+             "NIVEL",
+             "CODMUNRES",
+             "POPRC_T",
+             "POPRC_F",
+             "TPV",
+             "TPC",
+             "IDHM_CA",
+             "TRP_BP",
+             "TO_NT")])
+
 tail(bdem[,c("ANO","NIVEL","CODMUNRES","POPRC_T","POPRC_F","TPV","TPC","IDHM_CA","TRP_BP","TO_NT")])
 
 base = bdem[,c("ANO","NIVEL","CODMUNRES","POPRC_T","POPRC_F","TPV","TPC","IDHM_CA","TRP_BP","TO_NT")]
@@ -30,6 +47,9 @@ head(base)
 tail(base)
 names(base)
 str(base)
+
+#vamos salvar o objeto base para continar a trabalhar com ele na semana que vem
+write.csv(x = base, file = "base.csv")
 
 #acessando cada variável da base e resolvendo os problemas de tipo de variáveis
 
